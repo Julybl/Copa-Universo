@@ -1,34 +1,24 @@
 
 const matches = [
   {
-    date: 'VIERNES · 11 DICIEMBRE 2026',
-    home: 'Bayern Munich',
-    away: 'Real Madrid',
-    weather: 'TIERRA DEL OCASO',
-    intro: 'Las condiciones de Tierra del Ocaso favorecen la potencia ofensiva y la fuerza de los jugadores, pero dificultan los movimientos rápidos y las acciones técnicas.',
-    advantage: '+20% en Tiro y Fuerza.',
-    disadvantage: '−20% en Velocidad y Regate.',
-    special: 'Las habilidades básicas aumentan un 20% su potencia. Además, el C.D. se reduce en 2.'
-  },
-  {
-    date: 'SÁBADO · 12 DICIEMBRE 2026',
-    home: 'Barcelona',
-    away: 'Manchester City',
-    weather: 'TORMENTA',
-    intro: 'La tormenta altera las condiciones del terreno de juego. Los movimientos técnicos y los reflejos se ven favorecidos, mientras que los disparos pierden efectividad.',
-    advantage: '+18% en Regate y Reflejos de los porteros.',
-    disadvantage: '−20% en Tiro. La estadística de Retención de los porteros queda anulada.',
-    special: 'Los controles y pases tienen una probabilidad de éxito de 60/40. Las habilidades de pase que indiquen que siempre son buenas o fáciles de controlar pasan a tener una probabilidad de 80/20.'
-  },
-  {
-    date: 'DOMINGO · 13 DICIEMBRE 2026',
+    date: 'MIÉRCOLES · 06 ENERO 2027',
     home: 'Juventus',
-    away: 'PSG',
-    weather: 'MAR DEL ALBOR',
-    intro: 'Las condiciones de Mar del Albor favorecen las acciones técnicas y los reflejos, aunque reducen la capacidad de control del balón y la efectividad de los disparos.',
-    advantage: '+20% en Regate y Reflejos.',
-    disadvantage: '−20% en C.V. y Tiro.',
-    special: 'Las habilidades latentes aumentan un 20% su potencia. Además, las habilidades latentes que se activan mediante porcentajes reciben un 15% adicional de probabilidad de activación.'
+    away: 'Bayern München',
+    weather: 'VENDAVAL',
+    intro: 'Las fuertes corrientes de aire alteran la trayectoria del balón y dificultan los desplazamientos, aunque pueden favorecer la potencia de determinadas acciones.',
+    advantage: '+18% en Tiro y Retención para los jugadores del campo, aprovechando las corrientes de aire.',
+    disadvantage: '−18% en C.V. y Velocidad. Además, la dificultad de avance entre casillas aumenta en +40.',
+    special: 'Disminuye la potencia de los disparos realizados desde cualquier parte del campo, excepto dentro del área, en un −35%.'
+  },
+  {
+    date: 'JUEVES · 07 ENERO 2027',
+    home: 'SSC Napoli',
+    away: 'Manchester City',
+    weather: 'VENDAVAL',
+    intro: 'Las fuertes corrientes de aire alteran la trayectoria del balón y dificultan los desplazamientos, aunque pueden favorecer la potencia de determinadas acciones.',
+    advantage: '+18% en Tiro y Retención para los jugadores del campo, aprovechando las corrientes de aire.',
+    disadvantage: '−18% en C.V. y Velocidad. Además, la dificultad de avance entre casillas aumenta en +40.',
+    special: 'Disminuye la potencia de los disparos realizados desde cualquier parte del campo, excepto dentro del área, en un −35%.'
   }
 ];
 
@@ -58,7 +48,7 @@ const zones = [
   {flag:'🇺🇸',country:'Estados Unidos',city:'Nevada · Las Vegas',tz:'America/Los_Angeles',region:'usa'}
 ];
 
-let selectedDate = '2026-12-11T21:00:00-04:00';
+let selectedDate = '2027-01-06T21:00:00-04:00';
 let selectedRegion = 'all';
 
 const $ = s => document.querySelector(s);
@@ -154,10 +144,10 @@ $$('.region-tab').forEach(btn => {
 // Buscador de países
 $('#zoneSearch').addEventListener('input', renderZones);
 
-// Fecha inicial
+// Inicializar fecha
 updateDate(selectedDate);
 
-// MODALES: VER DETALLES DE CADA PARTIDO
+// MODALES: VER DETALLES
 $$('[data-open]').forEach(btn => {
   btn.addEventListener('click', () => {
     const m = matches[Number(btn.dataset.open)];
@@ -215,7 +205,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeModal();
 });
 
-// Animaciones al aparecer en pantalla
+// Animaciones al aparecer
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -242,7 +232,7 @@ window.addEventListener('pointermove', e => {
   g.style.top = e.clientY + 'px';
 }, {passive: true});
 
-// Menú para móviles
+// Menú móvil
 $('#menuToggle').addEventListener('click', () => {
   $('.topbar nav').classList.toggle('open');
 });
